@@ -19,6 +19,11 @@
   <source src="img/halloween pumpkin laughing sound effect.mp3" type="audio/mpeg"> 
   </audio>
 
+  <video width="400" controls>
+  <source src="img/Scary Maze Game - ryanjyn2008 (480p, h264).mp4" type="video/mp4">
+  Your browser does not support HTML video.
+  </video>
+
   <h2><em><u>Tabla de contenidos</u></em></h2>
   <div id="contenidotabla">
     <ul>
@@ -47,7 +52,7 @@
         Para protegerse, las personas encendían hogueras y usaban disfraces hechos de pieles de animales 
         para ahuyentar a los espíritus. Con el tiempo, la festividad se mezcló con celebraciones cristianas, 
         especialmente con el <em>Día de Todos los Santos</em>, que se celebra el 1 de noviembre. 
-        La víspera, conocida como <strong>All Hallows’ Eve</strong>, evolucionó con los siglos hasta convertirse 
+        La víspera, conocida como <strong><cite>All Hallows’ Eve</cite></strong>, evolucionó con los siglos hasta convertirse 
         en el moderno <strong>Halloween</strong>.
         </font>
     </p>
@@ -152,6 +157,50 @@
     <input type="submit" value="Enviar">
   </form>
   </div>
+
+<h2>HTML Geolocation</h2>
+<p>Click the button to get your coordinates.</p>
+
+<button onclick="getLocation()">Try It</button>
+
+<p id="demo"></p>
+
+<script>
+function dragstartHandler(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function dragoverHandler(ev) {
+  ev.preventDefault();
+}
+
+function dropHandler(ev) {
+  ev.preventDefault();
+  const data = ev.dataTransfer.getData("text");
+  ev.target.appendChild(document.getElementById(data));
+}
+</script>
+
+<h1>Drag and Drop API</h1>
+
+<p>Drag the W3Schools image into the rectangle:</p>
+
+<div id="div1" ondrop="dropHandler(event)"   ondragover="dragoverHandler(event)"></div>
+<br>
+<img id="img1" src="img/logoSena.png" draggable="true" ondragstart="dragstartHandler(event)" width="336" height="69" alt="logo del sena">
+
+<h2>Browser test for Web Storage API</h2>
+
+<div id="result"></div>
+
+<script>
+const x = document.getElementById("result");
+if (typeof(Storage) !== "undefined") {
+  x.innerHTML = "Your browser supports Web storage!";
+} else {
+  x.innerHTML = "Sorry, no Web storage support!";
+}
+</script>
 
   <footer>
     <p>© 2025 Mi pagina de halloween. All rights reserved.</p>
